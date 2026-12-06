@@ -79,6 +79,39 @@ INVERSE_NAME = {
 }
 
 
+def reorder_operations(ops: list, num_qubits: int) -> list:
+    """Port of mqt-core's CircuitOptimizer::reorderOperations, which MQT QCEC applies by
+    default (its Python bindings do not expose it). Each sweep visits the qubits from the
+    highest index to the lowest; a qubit emits its next operation if that operation is also
+    the next one on every other qubit it acts on. Barriers are dropped."""
+    per_qubit = [[] for _ in range(num_qubits)]
+    used = []
+    for k, op in enumerate(ops):
+        qs = sorted(int(q) for q in op.get_used_qubits())
+        used.append(qs)
+        for q in qs:
+            per_qubit[q].append(k)
+    pos = [0] * num_qubits
+    out = []
+    done = False
+    while not done:
+        done = True
+        for q in range(num_qubits - 1, -1, -1):
+            if pos[q] == len(per_qubit[q]):
+                continue
+            done = False
+            k = per_qubit[q][pos[q]]
+            if ops[k].name == "barrier":
+                pos[q] += 1
+                continue
+            if any(per_qubit[b][pos[b]] != k for b in used[k] if b != q):
+                continue
+            out.append(ops[k])
+            for b in used[k]:
+                pos[b] += 1
+    return out
+
+
 @dataclass
 class LinearBoard:
     ops: list[LinearOp]
@@ -157,8 +190,8 @@ class IdentityKeeperEnv(gym.Env):
         self.qc_g_template = self._prepare_mqt_circuit(qc_g)
         self.qc_gp_template = self._prepare_mqt_circuit(qc_gp)
 
-        self.left_template_ops = mqt_to_linear_ops(self.qc_g_template)
-        self.right_template_ops = mqt_to_linear_ops(self.qc_gp_template)
+        self.left_template_ops = mqt_to_linear_ops(self._op_sequence(self.qc_g_template))
+        self.right_template_ops = mqt_to_linear_ops(self._op_sequence(self.qc_gp_template))
 
         self.num_qubits = max(
             infer_num_qubits(self.qc_g_template, self.left_template_ops),
@@ -190,19 +223,12 @@ class IdentityKeeperEnv(gym.Env):
         })
 
     def _prepare_mqt_circuit(self, circuit_like: Any):
-        qc_mqt = load(circuit_like)
+        return load(circuit_like)
 
-        if self.reorder_mqt:
-            for method_name in ("reorder_operations", "reorderOperations"):
-                if hasattr(qc_mqt, method_name):
-                    method = getattr(qc_mqt, method_name)
-                    try:
-                        method()
-                        break
-                    except Exception:
-                        pass
-
-        return qc_mqt
+    def _op_sequence(self, qc_mqt) -> list:
+        """The circuit's operations in circuit order, or with reorder_mqt as MQT QCEC applies them."""
+        ops = list(qc_mqt)
+        return reorder_operations(ops, infer_num_qubits(qc_mqt)) if self.reorder_mqt else ops
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
