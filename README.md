@@ -206,6 +206,26 @@ One JSON object per run, with among others `pair_id`, `num_qubits`, `reference`,
 schedule), `peak_peek_dd_nodes` (including peeks), `time_total_s`, `steps`, and
 `num_gates_reduced` (gates left after Cluster).
 
+### Running a baseline on one pair
+
+`inference_baselines.py` runs the fixed schemes on one MQT Bench pair (the circuit name
+selects `circuits/alg/<name>.qasm` and `circuits/compiled/<name>.qasm`) and plots the DD
+size after every step; `benchmark_qcec_python_updated.py` runs them on all MQT Bench
+pairs and writes `benchmark_qcec_python_linear.csv`.
+
+```bash
+python inference_baselines.py qaoa_8q --output qaoa_8q_baselines.png
+python inference_baselines.py dj_10q --methods qcec_naive qcec_lookahead
+python benchmark_qcec_python_updated.py
+```
+
+In these two scripts, `qcec_proportional` is the proportional scheme with a fixed ratio
+(`lin_proportional` above), and the DD limit is 6·10⁴ nodes. The paper's numbers come
+from `rebuttal_eval.py --methods lin_*` (2·10⁴ nodes, 60 s). All of them take each
+circuit's gates in circuit order, which corresponds to MQT QCEC with its default circuit
+optimizations (gate reordering, single-qubit gate fusion, SWAP reconstruction, permutation
+elision) disabled, as in `mqtqcec_alt_proportional_noopt`.
+
 ## Reproducing the paper's tables and figures
 
 The results of all experiments are in `results/rebuttal/` (the commands that produced
@@ -226,6 +246,8 @@ floating-point handling can change a peak between runs (12 of 26,066 reruns).
 
 ```
 check_pair.py                   check two circuits with a trained policy
+inference_baselines.py          fixed schemes on one pair, with a DD-size plot
+benchmark_qcec_python_updated.py  fixed schemes on all MQT Bench pairs
 identity_keeper_env.py          Peaq's environment (frontier boards, peeks, rewards)
 basic_checker.py                DD state on mqt.core: gate application, peeks, identity test
 identity_keeper_env_updated.py  environment on each circuit's gate sequence (circuit-order baselines)
