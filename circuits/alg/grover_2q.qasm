@@ -1,0 +1,14 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[1];
+qreg flag[1];
+gate mcphase(param0) q[0],q[1] { cp(pi) q[0],q[1];
+};
+h q[0];
+x flag[0];
+mcphase(pi) q[0],flag[0];
+h q[0];
+x q[0];
+z q[0];
+x q[0];
+h q[0];

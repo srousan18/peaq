@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+*.log
+out/
+runs/
+cluster/tasks/
+cluster/queue/
+cluster/slurm_logs/

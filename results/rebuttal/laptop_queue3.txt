@@ -1,0 +1,6 @@
+# Second compiler (TKET, two strategies) and widths beyond the paper (32-64 qubits)
+.venv/bin/python experiments/rebuttal_eval.py --suite tket --prep none --methods rl_s1525 rl_s2024 rl_s7777 rl_s314 rl_s9999 greedy_peek qcec_lookahead qcec_proportional_dyn qcec_proportional qcec_naive --identity-tolerance 1e-8 --out results/rebuttal/e6_tket.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite tket --prep none --methods mqtqcec_default mqtqcec_default_nozx mqtqcec_alt_proportional --out results/rebuttal/e3_qcec_tket.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite scale --prep none --methods rl_s1525 rl_s2024 rl_s7777 rl_s314 rl_s9999 greedy_peek qcec_lookahead qcec_proportional_dyn --identity-tolerance 1e-8 --timeout 300 --out results/rebuttal/e7_scale.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite scale --prep none --methods mqtqcec_default mqtqcec_default_nozx mqtqcec_alt_proportional mqtqcec_alt_proportional_noopt --timeout 300 --out results/rebuttal/e3_qcec_scale.jsonl
+{ echo "# AAAI-27 rebuttal tables (generated $(date '+%Y-%m-%d %H:%M') by experiments/rebuttal_tables.py)"; .venv/bin/python experiments/rebuttal_tables.py all 2>/dev/null; } > results/rebuttal/tables.md

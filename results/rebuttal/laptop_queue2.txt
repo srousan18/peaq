@@ -1,0 +1,26 @@
+# Tolerant identity check (1 - |Tr|/2^n <= 1e-8, as MQT QCEC): re-check every run that said
+# "not equivalent" on an equivalent pair, then confirm it never accepts a non-equivalent pair.
+.venv/bin/python experiments/rebuttal_eval.py --suite random --pairs random_784 random_858 --prep none sound original --identity-tolerance 1e-8 --out results/rebuttal/recheck_tolerant.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite random --pairs random_784 random_858 --prep none --methods beam_b4 --identity-tolerance 1e-8 --out results/rebuttal/recheck_tolerant.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite transfer --pairs qftentangled_16q_rzz vqe_su2_20q_rxrzcz --prep none --methods rl_s1525 rl_s2024 rl_s7777 rl_s314 rl_s9999 greedy_peek qcec_lookahead qcec_proportional qcec_naive --identity-tolerance 1e-8 --out results/rebuttal/recheck_tolerant.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite transfer --pairs qftentangled_16q_rzz vqe_su2_20q_rxrzcz --prep none --methods mqtqcec_default mqtqcec_alt_proportional --out results/rebuttal/recheck_tolerant.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --pairs qaoa_7q --prep none sound original --methods qcec_naive qcec_naive_obs --identity-tolerance 1e-8 --out results/rebuttal/recheck_tolerant.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --reference not_equivalent --prep none --methods rl_s1525 greedy_peek qcec_lookahead --identity-tolerance 1e-8 --out results/rebuttal/soundness_tolerant.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mutants --prep none --methods rl_s1525 greedy_peek qcec_lookahead --identity-tolerance 1e-8 --out results/rebuttal/soundness_tolerant.jsonl
+# MQT QCEC's proportional scheme ported exactly into our DD backend (peak DD nodes of "QCEC, ZX off")
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --prep none sound --methods qcec_proportional_dyn --out results/rebuttal/e1_mqtbench.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite random --prep none --methods qcec_proportional_dyn --out results/rebuttal/e1_random.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite extrap --prep none --methods qcec_proportional_dyn --out results/rebuttal/e1_extrap.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite transfer --prep none --methods qcec_proportional_dyn --out results/rebuttal/e6_transfer.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mutants --prep none --methods qcec_proportional_dyn --out results/rebuttal/e2_mutants.jsonl
+# MQT QCEC default portfolio with ZX switched off, on every suite; and QCEC on the transfer (other gate sets) pairs
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --prep none --methods mqtqcec_default_nozx --out results/rebuttal/e3_qcec_mqtbench.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite transfer --prep none --methods mqtqcec_default mqtqcec_default_nozx mqtqcec_alt_proportional mqtqcec_zx --out results/rebuttal/e3_qcec_transfer.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite random --prep none --methods mqtqcec_default_nozx --out results/rebuttal/e1_random.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite extrap --prep none --methods mqtqcec_default_nozx --out results/rebuttal/e1_extrap.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mutants --prep none --methods mqtqcec_default_nozx --out results/rebuttal/e3_qcec_mutants.jsonl
+# Frozen models on other architectures: native gate set + connectivity (heavy-hex, ring, grid, line, all-to-all)
+.venv/bin/python experiments/rebuttal_eval.py --suite arch --prep none --methods rl_s1525 rl_s2024 rl_s7777 rl_s314 rl_s9999 greedy_peek qcec_lookahead qcec_proportional_dyn qcec_proportional qcec_naive --identity-tolerance 1e-8 --out results/rebuttal/e6_arch.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite arch --prep none --methods mqtqcec_default mqtqcec_default_nozx mqtqcec_alt_proportional mqtqcec_zx --out results/rebuttal/e3_qcec_arch.jsonl
+# Regenerate every table once all of the above is in
+{ echo "# AAAI-27 rebuttal tables (generated $(date '+%Y-%m-%d %H:%M') by experiments/rebuttal_tables.py)"; .venv/bin/python experiments/rebuttal_tables.py all 2>/dev/null; } > results/rebuttal/tables.md

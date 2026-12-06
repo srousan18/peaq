@@ -1,0 +1,16 @@
+pair_id,family,num_qubits,equivalent,monomial,bit_permutation,output_permutation,qubit_relabeling,diagonal_is_z_cz,z_gates,cz_gates
+graphstate_6q,graphstate,6,False,True,"[0, 1, 2, 3, 4, 5]",False,False,True,[],"[(0, 1), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3), (3, 5), (4, 5)]"
+graphstate_7q,graphstate,7,False,True,"[0, 1, 2, 3, 4, 5, 6]",False,False,True,[],"[(0, 1), (0, 3), (0, 4), (0, 5), (1, 2), (1, 5), (1, 6), (2, 3), (2, 4), (2, 6), (3, 5), (3, 6), (4, 5), (4, 6)]"
+graphstate_8q,graphstate,8,False,True,"[0, 1, 2, 3, 4, 5, 6, 7]",False,False,True,[],"[(0, 3), (0, 5), (0, 6), (0, 7), (3, 5), (3, 6), (3, 7), (5, 6), (5, 7), (6, 7)]"
+graphstate_9q,graphstate,9,False,True,"[0, 1, 2, 3, 4, 5, 6, 7, 8]",False,False,True,[],"[(0, 1), (0, 4), (0, 7), (0, 8), (1, 2), (1, 3), (1, 6), (2, 6), (2, 7), (2, 8), (3, 5), (3, 6), (3, 8), (4, 6), (5, 7), (7, 8)]"
+graphstate_10q,graphstate,10,False,True,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",False,False,True,[],"[(0, 2), (0, 3), (1, 2), (1, 4), (1, 5), (1, 7), (2, 6), (2, 7), (3, 4), (3, 5), (3, 9), (4, 6), (4, 9), (5, 6), (5, 9), (6, 8), (7, 8), (7, 9)]"
+graphstate_11q,graphstate,11,False,True,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",False,False,True,[],"[(0, 2), (0, 9), (1, 2), (1, 3), (1, 9), (1, 10), (2, 5), (2, 7), (3, 5), (4, 5), (4, 6), (5, 9), (6, 10), (7, 9)]"
+qftentangled_3q,qftentangled,3,False,True,"[2, 1, 0]",True,False,,,
+qftentangled_4q,qftentangled,4,False,True,"[3, 2, 1, 0]",True,False,,,
+qftentangled_5q,qftentangled,5,False,True,"[4, 3, 2, 1, 0]",True,False,,,
+qftentangled_6q,qftentangled,6,False,True,"[5, 4, 3, 2, 1, 0]",True,False,,,
+qftentangled_7q,qftentangled,7,False,True,"[6, 5, 4, 3, 2, 1, 0]",True,False,,,
+qftentangled_8q,qftentangled,8,False,True,"[7, 6, 5, 4, 3, 2, 1, 0]",True,False,,,
+qftentangled_9q,qftentangled,9,False,True,"[8, 7, 6, 5, 4, 3, 2, 1, 0]",True,False,,,
+qftentangled_10q,qftentangled,10,False,True,"[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]",True,False,,,
+qftentangled_11q,qftentangled,11,False,True,"[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]",True,False,,,

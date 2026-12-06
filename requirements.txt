@@ -1,0 +1,19 @@
+# Python 3.12.2
+gymnasium==1.2.3
+graphviz==0.21
+matplotlib==3.10.8
+mqt.bench==2.1.0
+mqt.core==3.4.1
+mqt.qcec==3.5.0
+numpy==2.3.5
+optuna==4.9.0
+pandas==3.0.0
+psutil==7.2.2
+qiskit==2.3.0
+rich==14.3.2
+sb3-contrib==2.7.1
+stable-baselines3==2.7.1
+tensorboard==2.20.0
+torch==2.10.0
+tqdm==4.67.3
+# pytket is needed only to rebuild the TKET pairs (cached in results/rebuttal/pairs/tket)

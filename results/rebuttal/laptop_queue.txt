@@ -1,0 +1,28 @@
+# Rebuttal evaluations, run in order by experiments/laptop_queue.sh (one command per line).
+# Priority order: cheap items first, then the larger suites.
+#
+# E1b: fixed schemes as in the paper (env computes the unused K=4 peeks), for timing continuity
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --prep none --methods qcec_naive_obs qcec_proportional_obs qcec_lookahead_obs --out results/rebuttal/e1_mqtbench.jsonl
+# Why the 29 MQT Bench pairs are non-equivalent (elided permutation / different random graph)
+.venv/bin/python experiments/check_permuted_pairs.py --max-qubits 11 --out results/rebuttal/permuted_pairs.csv
+# E1 random (the paper's 969 pairs, 4-30 qubits): does learning beat the same-information greedy here?
+.venv/bin/python experiments/rebuttal_eval.py --suite random --prep none sound --out results/rebuttal/e1_random.jsonl
+# E1 extrapolation, 21-30 qubits
+.venv/bin/python experiments/rebuttal_eval.py --suite extrap --prep none sound --out results/rebuttal/e1_extrap.jsonl
+# E3 full MQT QCEC (default portfolio and single checkers)
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --prep none --methods mqtqcec_default mqtqcec_alt_proportional mqtqcec_alt_lookahead mqtqcec_alt_naive mqtqcec_alt_proportional_noopt mqtqcec_zx mqtqcec_sim --out results/rebuttal/e3_qcec_mqtbench.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mutants --prep none --methods mqtqcec_default mqtqcec_alt_proportional mqtqcec_alt_lookahead mqtqcec_alt_naive mqtqcec_alt_proportional_noopt mqtqcec_zx mqtqcec_sim --out results/rebuttal/e3_qcec_mutants.jsonl
+# E4 beam search over the same K=4 candidates per side
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --prep none sound --methods beam_b2 beam_b4 beam_b8 --out results/rebuttal/e4_beam_mqtbench.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite mutants --prep none --methods beam_b2 beam_b4 beam_b8 --out results/rebuttal/e4_beam_mutants.jsonl
+# E6 transfer: other optimization levels and native gate sets (frozen policies)
+.venv/bin/python experiments/rebuttal_eval.py --suite transfer --prep none --methods rl_s1525 rl_s2024 rl_s7777 rl_s314 rl_s9999 greedy_peek qcec_lookahead qcec_proportional qcec_naive --out results/rebuttal/e6_transfer.jsonl
+# E8 Cluster bounds, one at a time (defaults k1=2 k2=3 nu=3 mu=4 are the "sound" rows of E1)
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --prep sound:k1=1 sound:k1=3 sound:k2=2 sound:k2=4 sound:nu=1 sound:nu=5 sound:nu=n sound:mu=2 sound:mu=3 --methods rl_s1525 greedy_peek --out results/rebuttal/e8_cluster_sweep.jsonl
+# E9 exact minimum peak on small pairs (compare with E1 peaks of every method)
+.venv/bin/python experiments/rebuttal_eval.py --suite mqtbench --max-qubits 5 --prep none --methods exact_opt --timeout 300 --out results/rebuttal/e9_exact.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite random --max-qubits 4 --max-gates 80 --prep none --methods exact_opt beam_b8 --timeout 300 --out results/rebuttal/e9_exact.jsonl
+# Extras: before/after Cluster fix on random; search and QCEC on random/extrap
+.venv/bin/python experiments/rebuttal_eval.py --suite random --prep original --methods rl_s1525 greedy_peek --out results/rebuttal/e1_random.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite random --prep none --methods beam_b4 mqtqcec_default mqtqcec_alt_proportional --out results/rebuttal/e1_random.jsonl
+.venv/bin/python experiments/rebuttal_eval.py --suite extrap --prep none --methods beam_b4 mqtqcec_default mqtqcec_alt_proportional --out results/rebuttal/e1_extrap.jsonl
